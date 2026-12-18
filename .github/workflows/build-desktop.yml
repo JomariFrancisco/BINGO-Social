@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: bingo-game
+
 jobs:
   windows:
     name: Windows installer
@@ -19,12 +23,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: bingo-game/package-lock.json
       - run: npm ci
       - run: npm run dist:win
       - uses: actions/upload-artifact@v4
         with:
           name: bingo-game-windows
-          path: release/*.exe
+          path: bingo-game/release/*.exe
           if-no-files-found: error
 
   macos:
@@ -36,12 +41,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: bingo-game/package-lock.json
       - run: npm ci
       - run: npm run dist:mac
       - uses: actions/upload-artifact@v4
         with:
           name: bingo-game-macos-universal
           path: |
-            release/*.dmg
-            release/*.zip
+            bingo-game/release/*.dmg
+            bingo-game/release/*.zip
           if-no-files-found: error

@@ -37,9 +37,9 @@ npm ci
 npm run dist:mac
 ```
 
-The macOS command must run on a Mac. It creates a DMG installer and ZIP app archive. The builds are unsigned by default; on first launch, macOS may require Control-clicking the app and choosing **Open**. A signed and notarized release requires an Apple Developer ID certificate and notarization credentials.
+The macOS command must run on a Mac. It creates a DMG installer and ZIP app archive. The builds are unsigned by default; macOS may block them on first launch. Review the warning in **System Settings → Privacy & Security** to allow an app you trust. A signed and notarized release requires an Apple Developer ID certificate and notarization credentials.
 
-The GitHub Actions workflow in `.github/workflows/build-desktop.yml` builds Windows and macOS packages on their matching hosted systems. Run it manually from Actions or push a `v*` tag, then download the platform artifacts from the workflow run.
+The GitHub Actions workflow at the repository root, `.github/workflows/build-desktop.yml`, builds Windows and macOS packages on their matching hosted systems. In the GitHub repository, open **Actions → Build desktop installers → Run workflow**, then download the platform artifacts from the completed workflow run. Pushing a `v*` tag also starts a build.
 
 The display groups each letter's 15 numbers into a 3-column, 5-row grid of large tiles. Narrow screens show one letter per row with a 5-column, 3-row grid. All 75 numbers remain visible within the display window; the admin keeps its original number buttons.
 
