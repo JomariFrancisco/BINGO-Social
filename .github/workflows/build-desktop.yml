@@ -44,6 +44,20 @@ jobs:
           cache-dependency-path: bingo-game/package-lock.json
       - run: npm ci
       - run: npm run dist:mac
+      - name: Check that the macOS app starts
+        shell: bash
+        run: |
+          app="release/mac-universal/BINGO Game.app/Contents/MacOS/BINGO Game"
+          "$app" > "$RUNNER_TEMP/bingo-mac.log" 2>&1 &
+          pid=$!
+          sleep 10
+          if ! kill -0 "$pid" 2>/dev/null; then
+            cat "$RUNNER_TEMP/bingo-mac.log"
+            wait "$pid" || true
+            exit 1
+          fi
+          kill "$pid"
+          wait "$pid" || true
       - uses: actions/upload-artifact@v4
         with:
           name: bingo-game-macos-universal
