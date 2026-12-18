@@ -1,0 +1,135 @@
+.number-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 16px);
+  min-height: 0;
+}
+
+.number-board__column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.8vh, 8px);
+  min-height: 0;
+  min-width: 0;
+}
+
+.number-board__header {
+  flex: none;
+  margin: 0;
+  padding: 0.1em 0;
+  border-radius: 4px;
+  background: var(--letter-color);
+  color: #ffffff;
+  font-size: clamp(1.4rem, 4vh, 2.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.number-board__list {
+  display: grid;
+  flex: 1;
+  gap: clamp(2px, 0.5vh, 5px);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.number-board__item {
+  display: flex;
+  min-height: 0;
+}
+
+/* Display screen: each letter has a 3-column, 5-row grid of large tiles. */
+.number-board--display {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1vw, 18px);
+}
+
+.number-board--display .number-board__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: clamp(6px, 0.9vh, 10px) clamp(6px, 0.6vw, 12px);
+  border-radius: 6px;
+  line-height: 1;
+}
+
+.number-board__range {
+  font-size: clamp(0.65rem, 1.5vh, 1rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.number-board--display .number-board__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 0.7vh, 8px);
+}
+
+.number-board--display .number-board__item {
+  container-type: size;
+  min-width: 0;
+}
+
+/* Narrow display panels use one letter per row with a 5-by-3 number grid. */
+@container called-board (max-width: 620px) {
+  .number-board--display {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .number-board--display .number-board__column {
+    display: grid;
+    grid-template-columns: clamp(42px, 12cqw, 60px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .number-board--display .number-board__header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .number-board--display .number-board__range {
+    font-size: 0.65rem;
+  }
+
+  .number-board--display .number-board__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+
+/* Admin: fixed-height buttons so they stay easy to tap. */
+.number-board--admin {
+  gap: 10px;
+}
+
+.number-board--admin .number-board__header {
+  font-size: 1.4rem;
+}
+
+.number-board--admin .number-board__list {
+  flex: none;
+  grid-auto-rows: 44px;
+  gap: 6px;
+}
+
+@media (max-width: 520px) {
+  .number-board--admin {
+    gap: 5px;
+  }
+
+  .number-board--admin .number-board__list {
+    grid-auto-rows: 40px;
+    gap: 4px;
+  }
+}

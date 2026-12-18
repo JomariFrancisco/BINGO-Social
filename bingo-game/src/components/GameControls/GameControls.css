@@ -1,0 +1,71 @@
+.game-controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid var(--color-border-strong);
+  background: #ffffff;
+}
+
+.game-controls__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: min(1500px, 100%);
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.game-controls__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-controls__undo,
+.game-controls__disabled,
+.game-controls__reset {
+  height: 48px;
+  min-height: 48px;
+  border-radius: 10px;
+  padding-inline: 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.game-controls__gradient { min-width: 164px; }
+.game-controls__reset {
+  border-color: rgba(213, 13, 13, 0.45);
+  color: var(--color-danger);
+}
+.game-controls__reset:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  background: rgba(213, 13, 13, 0.06);
+  color: var(--color-danger-strong);
+}
+
+@media (max-width: 640px) {
+  .game-controls {
+    position: static;
+  }
+
+  .game-controls__inner {
+    padding: 10px 16px;
+  }
+
+  .game-controls__buttons {
+    width: 100%;
+  }
+
+  .game-controls__buttons .btn {
+    flex: 1 1 140px;
+  }
+
+  .game-controls__buttons .game-controls__reset { flex: 1 1 140px; }
+  .game-controls__buttons .game-controls__gradient { flex: 1 1 140px; }
+  .game-controls__buttons > span { flex: 1 1 140px; }
+}

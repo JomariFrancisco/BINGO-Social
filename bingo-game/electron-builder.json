@@ -1,0 +1,31 @@
+{
+  "appId": "com.mempco.bingogame",
+  "productName": "BINGO Game",
+  "directories": { "output": "release", "buildResources": "build" },
+  "files": ["dist/**/*", "electron/**/*", "build/icon.png", "package.json", "!node_modules/**/*"],
+  "asar": true,
+  "npmRebuild": false,
+  "win": {
+    "target": [ { "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] } ],
+    "icon": "build/icon.ico",
+    "signExecutable": false
+  },
+  "mac": {
+    "target": [
+      { "target": "dmg", "arch": ["universal"] },
+      { "target": "zip", "arch": ["universal"] }
+    ],
+    "icon": "build/icon.png",
+    "category": "public.app-category.games"
+  },
+  "nsis": {
+    "artifactName": "BINGO-Game-Setup-${version}.${ext}",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "portable": { "artifactName": "BINGO-Game-Portable-${version}.${ext}" }
+}
